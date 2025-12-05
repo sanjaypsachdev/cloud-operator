@@ -32,6 +32,7 @@ type EC2instanceSpec struct {
 
 	// foo is an example field of EC2instance. Edit ec2instance_types.go to remove/update
 	// +optional
+	InstanceName      string            `json:"instanceName"`
 	InstanceType      string            `json:"instanceType"`
 	ImageID           string            `json:"imageID"`
 	SshKeyName        string            `json:"sshKeyName"`
