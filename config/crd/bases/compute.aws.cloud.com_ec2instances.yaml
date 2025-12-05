@@ -53,9 +53,11 @@ spec:
                 type: array
               imageID:
                 type: string
-              instanceType:
+              instanceName:
                 description: foo is an example field of EC2instance. Edit ec2instance_types.go
                   to remove/update
+                type: string
+              instanceType:
                 type: string
               sshKeyName:
                 type: string
@@ -77,6 +79,7 @@ spec:
                 type: object
             required:
             - imageID
+            - instanceType
             - sshKeyName
             - storage
             - subnetID
