@@ -18,6 +18,7 @@ package controller
 
 import (
 	"context"
+	"fmt"
 
 	"k8s.io/apimachinery/pkg/runtime"
 	ctrl "sigs.k8s.io/controller-runtime"
@@ -47,9 +48,25 @@ type EC2instanceReconciler struct {
 // For more details, check Reconcile and its Result here:
 // - https://pkg.go.dev/sigs.k8s.io/controller-runtime@v0.22.4/pkg/reconcile
 func (r *EC2instanceReconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Result, error) {
-	_ = logf.FromContext(ctx)
+	l := logf.FromContext(ctx)
 
 	// TODO(user): your logic here
+	ec2instance := &computev1alpha1.EC2instance{}
+	err := r.Get(ctx, req.NamespacedName, ec2instance)
+	if err != nil {
+		return ctrl.Result{}, err
+	}
+	l.Info("Reconciling EC2instance", "Name", ec2instance.Name)
+	fmt.Println("I got a request for an ec2 instance in the namespace ", req.NamespacedName)
+	fmt.Println("The ec2 instance name is ", ec2instance.Spec.InstanceName)
+	fmt.Println("The ec2 instance type is ", ec2instance.Spec.InstanceType)
+	fmt.Println("The ec2 instance image ID is ", ec2instance.Spec.ImageID)
+	fmt.Println("The ec2 instance SSH key name is ", ec2instance.Spec.SshKeyName)
+	fmt.Println("The ec2 instance subnet ID is ", ec2instance.Spec.SubnetID)
+	fmt.Println("The ec2 instance tags are ", ec2instance.Spec.Tags)
+	fmt.Println("The ec2 instance storage is ", ec2instance.Spec.Storage)
+	fmt.Println("The ec2 instance additional storage is ", ec2instance.Spec.AdditionalStorage)
+	l.Info("Reconciled EC2instance", "Name", ec2instance.Name)
 
 	return ctrl.Result{}, nil
 }
